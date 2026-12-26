@@ -1,0 +1,66 @@
+// Numbered objects of a file, and the types of values they hold.
+استورد بي_دي_إف.مصدر;
+
+عام مرادف pdfio_obj_t = pdfio_obj_t;
+عام مرادف كائن = pdfio_obj_t;
+عام مرادف pdfioFileCreateObj = pdfioFileCreateObj;
+عام مرادف أنشئ_كائنا = pdfioFileCreateObj;
+عام مرادف pdfioFileCreateArrayObj = pdfioFileCreateArrayObj;
+عام مرادف أنشئ_كائن_مصفوفة = pdfioFileCreateArrayObj;
+عام مرادف pdfioFileCreateNameObj = pdfioFileCreateNameObj;
+عام مرادف أنشئ_كائن_اسم = pdfioFileCreateNameObj;
+عام مرادف pdfioFileCreateNumberObj = pdfioFileCreateNumberObj;
+عام مرادف أنشئ_كائن_عدد = pdfioFileCreateNumberObj;
+عام مرادف pdfioFileCreateStringObj = pdfioFileCreateStringObj;
+عام مرادف أنشئ_كائن_نص = pdfioFileCreateStringObj;
+عام مرادف pdfioObjCopy = pdfioObjCopy;
+عام مرادف انسخ_كائنا = pdfioObjCopy;
+عام مرادف pdfioObjClose = pdfioObjClose;
+عام مرادف أغلق_كائنا = pdfioObjClose;
+
+عام مرادف pdfioObjGetNumber = pdfioObjGetNumber;
+عام مرادف رقم_الكائن = pdfioObjGetNumber;
+عام مرادف pdfioObjGetGeneration = pdfioObjGetGeneration;
+عام مرادف جيل_الكائن = pdfioObjGetGeneration;
+عام مرادف pdfioObjGetType = pdfioObjGetType;
+عام مرادف نوع_الكائن = pdfioObjGetType;
+عام مرادف pdfioObjGetSubtype = pdfioObjGetSubtype;
+عام مرادف النوع_الفرعي_للكائن = pdfioObjGetSubtype;
+عام مرادف pdfioObjGetLength = pdfioObjGetLength;
+عام مرادف طول_بيانات_الكائن = pdfioObjGetLength;
+عام مرادف pdfioObjGetDict = pdfioObjGetDict;
+عام مرادف قاموس_الكائن = pdfioObjGetDict;
+عام مرادف pdfioObjGetArray = pdfioObjGetArray;
+عام مرادف مصفوفة_الكائن = pdfioObjGetArray;
+عام مرادف pdfioObjGetName = pdfioObjGetName;
+عام مرادف اسم_الكائن = pdfioObjGetName;
+
+عام مرادف pdfio_valtype_t = pdfio_valtype_t;
+عام مرادف نوع_قيمة = pdfio_valtype_t;
+عام مرادف PDFIO_VALTYPE_NONE = PDFIO_VALTYPE_NONE;
+عام مرادف قيمة_غير_معينة = PDFIO_VALTYPE_NONE;
+عام مرادف PDFIO_VALTYPE_ARRAY = PDFIO_VALTYPE_ARRAY;
+عام مرادف قيمة_مصفوفة = PDFIO_VALTYPE_ARRAY;
+عام مرادف PDFIO_VALTYPE_BINARY = PDFIO_VALTYPE_BINARY;
+عام مرادف قيمة_ثنائية = PDFIO_VALTYPE_BINARY;
+عام مرادف PDFIO_VALTYPE_BOOLEAN = PDFIO_VALTYPE_BOOLEAN;
+عام مرادف قيمة_منطقية = PDFIO_VALTYPE_BOOLEAN;
+عام مرادف PDFIO_VALTYPE_DATE = PDFIO_VALTYPE_DATE;
+عام مرادف قيمة_تاريخ = PDFIO_VALTYPE_DATE;
+عام مرادف PDFIO_VALTYPE_DICT = PDFIO_VALTYPE_DICT;
+عام مرادف قيمة_قاموس = PDFIO_VALTYPE_DICT;
+عام مرادف PDFIO_VALTYPE_INDIRECT = PDFIO_VALTYPE_INDIRECT;
+عام مرادف قيمة_كائن = PDFIO_VALTYPE_INDIRECT;
+عام مرادف PDFIO_VALTYPE_NAME = PDFIO_VALTYPE_NAME;
+عام مرادف قيمة_اسم = PDFIO_VALTYPE_NAME;
+عام مرادف PDFIO_VALTYPE_NULL = PDFIO_VALTYPE_NULL;
+عام مرادف قيمة_معدومة = PDFIO_VALTYPE_NULL;
+عام مرادف PDFIO_VALTYPE_NUMBER = PDFIO_VALTYPE_NUMBER;
+عام مرادف قيمة_عدد = PDFIO_VALTYPE_NUMBER;
+عام مرادف PDFIO_VALTYPE_STRING = PDFIO_VALTYPE_STRING;
+عام مرادف قيمة_نص = PDFIO_VALTYPE_STRING;
+
+عام مرادف pdfioStringCreate = pdfioStringCreate;
+عام مرادف أنشئ_نصا = pdfioStringCreate;
+عام مرادف pdfioStringCreatef = pdfioStringCreatef;
+عام مرادف أنشئ_نصا_بتنسيق = pdfioStringCreatef;

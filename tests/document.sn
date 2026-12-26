@@ -1,0 +1,141 @@
+// A document written to a temporary file and read back, plain and encrypted.
+import std.panicking;
+import std.fs.mutation;
+import std.string.from_bytes;
+import std.ffi.c_str;
+import pdf.dictionary;
+import pdf.drawing;
+import pdf.file;
+import pdf.object;
+import pdf.page;
+import pdf.stream;
+import pdf.text;
+
+def zeros(count: int): vector u8 {
+    let out: mutable vector u8 = [];
+    for _ in 0..count { append(out, 0); };
+    return out;
+}
+
+// The text up to its zero byte.
+def text_at(start: *u8): string {
+    let bytes: mutable vector u8 = [];
+    let place: mutable u64 = start as u64;
+    let byte: mutable u8;
+    unsafe { byte := *start; }
+    while (byte != 0) {
+        append(bytes, byte);
+        place := place + 1;
+        unsafe { byte := *(place as *u8); }
+    }
+    return from_bytes(&bytes);
+}
+
+// Counts the errors behind `count`, and stops at each.
+@@c_abi
+def note_error(_file: *mutable pdfio_file_t, _message: *u8, count: *mutable unit): bool {
+    let errors: *mutable i32;
+    unsafe { errors := count as *mutable i32; }
+    unsafe { *errors := *errors + 1; }
+    return false;
+}
+
+@@c_abi
+def give_password(password: *mutable unit, _name: *u8): *u8 { unsafe { return password as *u8; } }
+
+def write_page(file: *mutable pdfio_file_t): unit {
+    let helvetica: vector u8 = nul_terminated_bytes_from_text("Helvetica");
+    let name: vector u8 = nul_terminated_bytes_from_text("F1");
+    let words: vector u8 = nul_terminated_bytes_from_text("Hello");
+    let used: *mutable pdfio_dict_t = pdfioDictCreate(file);
+    let font: *mutable pdfio_obj_t = pdfioFileCreateFontObjFromBase(file, &helvetica[0]);
+    assert(pdfioPageDictAddFont(used, &name[0], font) == 1);
+    let page: *mutable pdfio_stream_t = pdfioFileCreatePage(file, used);
+    assert((page as u64) != 0);
+    assert(pdfioContentTextBegin(page) == 1);
+    assert(pdfioContentSetTextFont(page, &name[0], 12.0) == 1);
+    assert(pdfioContentTextShow(page, 0, &words[0]) == 1);
+    assert(pdfioContentTextEnd(page) == 1);
+    assert(pdfioContentPathRect(page, 72.0, 72.0, 100.0, 50.0) == 1);
+    assert(pdfioContentStroke(page) == 1);
+    assert(pdfioStreamClose(page) == 1);
+}
+
+// Writes the document; its file name is left in `path`.
+def write_document(path: &mutable vector u8, encryption: pdfio_encryption_t): unit {
+    let errors: mutable i32 = 0;
+    let counter: *mutable i32 = &mutable errors;
+    // PDF 2.0 keeps the title in the metadata only.
+    let version: vector u8 = nul_terminated_bytes_from_text("1.7");
+    let none_box: *mutable pdfio_rect_t = 0 as *mutable pdfio_rect_t;
+    let file: *mutable pdfio_file_t;
+    unsafe {
+        file := pdfioFileCreateTemporary(
+            &mutable (*path)[0], length(*path) as u64, &version[0], none_box, none_box,
+            c_function_address(note_error), counter as *mutable unit
+        );
+    }
+    assert((file as u64) != 0);
+    if ((encryption as int) != (PDFIO_ENCRYPTION_NONE as int)) {
+        let owner: vector u8 = nul_terminated_bytes_from_text("owner");
+        let user: vector u8 = nul_terminated_bytes_from_text("user");
+        assert(pdfioFileSetPermissions(file, PDFIO_PERMISSION_PRINT, encryption, &owner[0], &user[0]) == 1);
+    };
+    let title: vector u8 = nul_terminated_bytes_from_text("كتاب");
+    pdfioFileSetTitle(file, &title[0]);
+    write_page(file);
+    assert(pdfioFileClose(file) == 1);
+    assert(errors == 0);
+}
+
+def open(path: &vector u8, password: &vector u8, errors: *mutable i32): *mutable pdfio_file_t {
+    let secret: *u8 = &(*password)[0];
+    unsafe {
+        return pdfioFileOpen(
+            &(*path)[0], c_function_address(give_password), secret as *mutable unit,
+            c_function_address(note_error), errors as *mutable unit
+        );
+    }
+}
+
+def first_page_shows(file: *mutable pdfio_file_t, words: string): bool {
+    let page: *mutable pdfio_stream_t = pdfioPageOpenStream(pdfioFileGetPage(file, 0), 0, 1);
+    assert((page as u64) != 0);
+    let token: mutable vector u8 = zeros(256);
+    let found: mutable bool = false;
+    while (pdfioStreamGetToken(page, &mutable token[0], 256) == 1) {
+        if (text_at(&token[0]) == words) { found := true; };
+    }
+    assert(pdfioStreamClose(page) == 1);
+    return found;
+}
+
+def check_document(encryption: pdfio_encryption_t): unit {
+    let path: mutable vector u8 = zeros(1024);
+    write_document(&mutable path, encryption);
+    let errors: mutable i32 = 0;
+    let password: vector u8 = nul_terminated_bytes_from_text("user");
+    let file: *mutable pdfio_file_t = open(&path, &password, &mutable errors);
+    assert((file as u64) != 0 && errors == 0);
+    assert(pdfioFileGetNumPages(file) == 1);
+    assert(text_at(pdfioFileGetTitle(file)) == "كتاب");
+    // A string token starts with its opening parenthesis and has no closing one.
+    assert(first_page_shows(file, "(Hello"));
+    assert(pdfioFileClose(file) == 1);
+    match remove_file(&text_at(&path[0])) with | result.ok(_) -> { } | result.err(_) -> { assert(false); };
+}
+
+@@test
+def a_document_is_read_as_written(): unit { check_document(PDFIO_ENCRYPTION_NONE as pdfio_encryption_t); }
+
+@@test
+def an_encrypted_document_opens_with_its_password(): unit { check_document(PDFIO_ENCRYPTION_AES_128 as pdfio_encryption_t); }
+
+@@test
+def a_missing_file_is_reported(): unit {
+    let path: vector u8 = nul_terminated_bytes_from_text("tests/no such file.pdf");
+    let password: vector u8 = nul_terminated_bytes_from_text("");
+    let errors: mutable i32 = 0;
+    assert((open(&path, &password, &mutable errors) as u64) == 0);
+    assert(errors == 1);
+}

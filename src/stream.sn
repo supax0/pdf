@@ -1,0 +1,53 @@
+// Streams: the data of an object, read or written.
+استورد بي_دي_إف.مصدر;
+
+عام مرادف pdfio_stream_t = pdfio_stream_t;
+عام مرادف مجرى = pdfio_stream_t;
+عام مرادف pdfioObjCreateStream = pdfioObjCreateStream;
+عام مرادف أنشئ_مجرى = pdfioObjCreateStream;
+عام مرادف pdfioObjOpenStream = pdfioObjOpenStream;
+عام مرادف افتح_مجرى = pdfioObjOpenStream;
+عام مرادف pdfioStreamClose = pdfioStreamClose;
+عام مرادف أغلق_مجرى = pdfioStreamClose;
+
+عام مرادف pdfioStreamRead = pdfioStreamRead;
+عام مرادف اقرأ_من_المجرى = pdfioStreamRead;
+عام مرادف pdfioStreamPeek = pdfioStreamPeek;
+عام مرادف انظر_في_المجرى = pdfioStreamPeek;
+عام مرادف pdfioStreamConsume = pdfioStreamConsume;
+عام مرادف تخط_في_المجرى = pdfioStreamConsume;
+عام مرادف pdfioStreamGetToken = pdfioStreamGetToken;
+عام مرادف الرمز_التالي = pdfioStreamGetToken;
+عام مرادف pdfioStreamWrite = pdfioStreamWrite;
+عام مرادف اكتب_في_المجرى = pdfioStreamWrite;
+عام مرادف pdfioStreamPuts = pdfioStreamPuts;
+عام مرادف اكتب_نصا_في_المجرى = pdfioStreamPuts;
+عام مرادف pdfioStreamPutChar = pdfioStreamPutChar;
+عام مرادف اكتب_محرفا_في_المجرى = pdfioStreamPutChar;
+عام مرادف pdfioStreamPrintf = pdfioStreamPrintf;
+عام مرادف اكتب_بتنسيق_في_المجرى = pdfioStreamPrintf;
+
+عام مرادف pdfio_filter_t = pdfio_filter_t;
+عام مرادف مرشح = pdfio_filter_t;
+عام مرادف PDFIO_FILTER_NONE = PDFIO_FILTER_NONE;
+عام مرادف بلا_مرشح = PDFIO_FILTER_NONE;
+عام مرادف PDFIO_FILTER_ASCIIHEX = PDFIO_FILTER_ASCIIHEX;
+عام مرادف مرشح_ست_عشري = PDFIO_FILTER_ASCIIHEX;
+عام مرادف PDFIO_FILTER_ASCII85 = PDFIO_FILTER_ASCII85;
+عام مرادف مرشح_أساس_85 = PDFIO_FILTER_ASCII85;
+عام مرادف PDFIO_FILTER_CCITTFAX = PDFIO_FILTER_CCITTFAX;
+عام مرادف مرشح_فاكس = PDFIO_FILTER_CCITTFAX;
+عام مرادف PDFIO_FILTER_CRYPT = PDFIO_FILTER_CRYPT;
+عام مرادف مرشح_تشفير = PDFIO_FILTER_CRYPT;
+عام مرادف PDFIO_FILTER_DCT = PDFIO_FILTER_DCT;
+عام مرادف مرشح_جيه_بي_إي_جي = PDFIO_FILTER_DCT;
+عام مرادف PDFIO_FILTER_FLATE = PDFIO_FILTER_FLATE;
+عام مرادف مرشح_ديفليت = PDFIO_FILTER_FLATE;
+عام مرادف PDFIO_FILTER_JBIG2 = PDFIO_FILTER_JBIG2;
+عام مرادف مرشح_جيه_بيغ2 = PDFIO_FILTER_JBIG2;
+عام مرادف PDFIO_FILTER_JPX = PDFIO_FILTER_JPX;
+عام مرادف مرشح_جيه_بي_إي_جي_2000 = PDFIO_FILTER_JPX;
+عام مرادف PDFIO_FILTER_LZW = PDFIO_FILTER_LZW;
+عام مرادف مرشح_إل_زد_دبليو = PDFIO_FILTER_LZW;
+عام مرادف PDFIO_FILTER_RUNLENGTH = PDFIO_FILTER_RUNLENGTH;
+عام مرادف مرشح_أطوال_متكررة = PDFIO_FILTER_RUNLENGTH;

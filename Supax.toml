@@ -1,0 +1,12 @@
+[package]
+name = "pdf"
+version = "0.1.2"
+description = "Reading and writing PDF files with Arabic and English names"
+license = "MIT"
+repository = "https://github.com/supax0/pdf"
+
+[package.names]
+ar = "بي_دي_إف"
+
+[lib]
+path = "src/pdf.sn"

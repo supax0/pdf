@@ -1,0 +1,11 @@
+// PDFio: every module names the declarations of one part of the library.
+module array { ar: مصفوفات };
+module dictionary { ar: قواميس };
+module drawing { ar: رسم };
+module file { ar: ملفات };
+module image { ar: صور };
+module object { ar: كائنات };
+module page { ar: صفحات };
+module source { ar: مصدر };
+module stream { ar: مجار };
+module text { ar: نصوص };

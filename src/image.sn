@@ -1,0 +1,42 @@
+// Images and color profiles.
+استورد بي_دي_إف.مصدر;
+
+عام مرادف pdfioFileCreateImageObjFromFile = pdfioFileCreateImageObjFromFile;
+عام مرادف صورة_من_ملف = pdfioFileCreateImageObjFromFile;
+عام مرادف pdfioFileCreateImageObjFromData = pdfioFileCreateImageObjFromData;
+عام مرادف صورة_من_بيانات = pdfioFileCreateImageObjFromData;
+عام مرادف pdfioContentDrawImage = pdfioContentDrawImage;
+عام مرادف ارسم_صورة = pdfioContentDrawImage;
+عام مرادف pdfioImageGetWidth = pdfioImageGetWidth;
+عام مرادف عرض_الصورة = pdfioImageGetWidth;
+عام مرادف pdfioImageGetHeight = pdfioImageGetHeight;
+عام مرادف ارتفاع_الصورة = pdfioImageGetHeight;
+عام مرادف pdfioImageGetBytesPerLine = pdfioImageGetBytesPerLine;
+عام مرادف بايتات_سطر_الصورة = pdfioImageGetBytesPerLine;
+
+عام مرادف pdfio_cs_t = pdfio_cs_t;
+عام مرادف فضاء_لون = pdfio_cs_t;
+عام مرادف PDFIO_CS_ADOBE = PDFIO_CS_ADOBE;
+عام مرادف فضاء_أدوبي = PDFIO_CS_ADOBE;
+عام مرادف PDFIO_CS_P3_D65 = PDFIO_CS_P3_D65;
+عام مرادف فضاء_بي3 = PDFIO_CS_P3_D65;
+عام مرادف PDFIO_CS_SRGB = PDFIO_CS_SRGB;
+عام مرادف فضاء_إس_آر_جي_بي = PDFIO_CS_SRGB;
+عام مرادف PDFIO_CS_CGATS001 = PDFIO_CS_CGATS001;
+عام مرادف فضاء_سي_جاتس001 = PDFIO_CS_CGATS001;
+عام مرادف pdfioArrayCreateColorFromStandard = pdfioArrayCreateColorFromStandard;
+عام مرادف فضاء_لون_قياسي = pdfioArrayCreateColorFromStandard;
+عام مرادف pdfioArrayCreateColorFromPalette = pdfioArrayCreateColorFromPalette;
+عام مرادف فضاء_لون_بلوحة = pdfioArrayCreateColorFromPalette;
+عام مرادف pdfioArrayCreateColorFromMatrix = pdfioArrayCreateColorFromMatrix;
+عام مرادف فضاء_لون_بمصفوفة = pdfioArrayCreateColorFromMatrix;
+عام مرادف pdfioArrayCreateColorFromPrimaries = pdfioArrayCreateColorFromPrimaries;
+عام مرادف فضاء_لون_بألوان_أولية = pdfioArrayCreateColorFromPrimaries;
+عام مرادف pdfioArrayCreateColorFromICCObj = pdfioArrayCreateColorFromICCObj;
+عام مرادف فضاء_لون_بملف_تعريف = pdfioArrayCreateColorFromICCObj;
+عام مرادف pdfioFileCreateICCObjFromData = pdfioFileCreateICCObjFromData;
+عام مرادف تعريف_لون_من_بيانات = pdfioFileCreateICCObjFromData;
+عام مرادف pdfioFileCreateICCObjFromFile = pdfioFileCreateICCObjFromFile;
+عام مرادف تعريف_لون_من_ملف = pdfioFileCreateICCObjFromFile;
+عام مرادف pdfioFileAddOutputIntent = pdfioFileAddOutputIntent;
+عام مرادف أضف_غرض_الإخراج = pdfioFileAddOutputIntent;

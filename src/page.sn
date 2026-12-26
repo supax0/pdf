@@ -1,0 +1,17 @@
+// Pages: making one, copying one, and what it uses.
+استورد بي_دي_إف.مصدر;
+
+عام مرادف pdfioFileCreatePage = pdfioFileCreatePage;
+عام مرادف أنشئ_صفحة = pdfioFileCreatePage;
+عام مرادف pdfioPageCopy = pdfioPageCopy;
+عام مرادف انسخ_صفحة = pdfioPageCopy;
+عام مرادف pdfioPageGetNumStreams = pdfioPageGetNumStreams;
+عام مرادف عدد_مجاري_الصفحة = pdfioPageGetNumStreams;
+عام مرادف pdfioPageOpenStream = pdfioPageOpenStream;
+عام مرادف افتح_مجرى_الصفحة = pdfioPageOpenStream;
+عام مرادف pdfioPageDictAddFont = pdfioPageDictAddFont;
+عام مرادف أضف_خطا_للصفحة = pdfioPageDictAddFont;
+عام مرادف pdfioPageDictAddImage = pdfioPageDictAddImage;
+عام مرادف أضف_صورة_للصفحة = pdfioPageDictAddImage;
+عام مرادف pdfioPageDictAddColorSpace = pdfioPageDictAddColorSpace;
+عام مرادف أضف_فضاء_لون_للصفحة = pdfioPageDictAddColorSpace;

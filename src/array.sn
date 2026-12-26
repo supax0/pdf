@@ -1,0 +1,53 @@
+// Arrays of values.
+استورد بي_دي_إف.مصدر;
+
+عام مرادف pdfio_array_t = pdfio_array_t;
+عام مرادف مصفوفة = pdfio_array_t;
+عام مرادف pdfioArrayCreate = pdfioArrayCreate;
+عام مرادف أنشئ_مصفوفة = pdfioArrayCreate;
+عام مرادف pdfioArrayCopy = pdfioArrayCopy;
+عام مرادف انسخ_مصفوفة = pdfioArrayCopy;
+عام مرادف pdfioArrayGetSize = pdfioArrayGetSize;
+عام مرادف طول_المصفوفة = pdfioArrayGetSize;
+عام مرادف pdfioArrayGetType = pdfioArrayGetType;
+عام مرادف نوع_عنصر = pdfioArrayGetType;
+عام مرادف pdfioArrayRemove = pdfioArrayRemove;
+عام مرادف أزل_عنصرا = pdfioArrayRemove;
+
+عام مرادف pdfioArrayGetArray = pdfioArrayGetArray;
+عام مرادف عنصر_مصفوفة = pdfioArrayGetArray;
+عام مرادف pdfioArrayGetBinary = pdfioArrayGetBinary;
+عام مرادف عنصر_ثنائي = pdfioArrayGetBinary;
+عام مرادف pdfioArrayGetBoolean = pdfioArrayGetBoolean;
+عام مرادف عنصر_منطقي = pdfioArrayGetBoolean;
+عام مرادف pdfioArrayGetDate = pdfioArrayGetDate;
+عام مرادف عنصر_تاريخ = pdfioArrayGetDate;
+عام مرادف pdfioArrayGetDict = pdfioArrayGetDict;
+عام مرادف عنصر_قاموس = pdfioArrayGetDict;
+عام مرادف pdfioArrayGetName = pdfioArrayGetName;
+عام مرادف عنصر_اسم = pdfioArrayGetName;
+عام مرادف pdfioArrayGetNumber = pdfioArrayGetNumber;
+عام مرادف عنصر_عدد = pdfioArrayGetNumber;
+عام مرادف pdfioArrayGetObj = pdfioArrayGetObj;
+عام مرادف عنصر_كائن = pdfioArrayGetObj;
+عام مرادف pdfioArrayGetString = pdfioArrayGetString;
+عام مرادف عنصر_نص = pdfioArrayGetString;
+
+عام مرادف pdfioArrayAppendArray = pdfioArrayAppendArray;
+عام مرادف ألحق_مصفوفة = pdfioArrayAppendArray;
+عام مرادف pdfioArrayAppendBinary = pdfioArrayAppendBinary;
+عام مرادف ألحق_بيانات_ثنائية = pdfioArrayAppendBinary;
+عام مرادف pdfioArrayAppendBoolean = pdfioArrayAppendBoolean;
+عام مرادف ألحق_قيمة_منطقية = pdfioArrayAppendBoolean;
+عام مرادف pdfioArrayAppendDate = pdfioArrayAppendDate;
+عام مرادف ألحق_تاريخا = pdfioArrayAppendDate;
+عام مرادف pdfioArrayAppendDict = pdfioArrayAppendDict;
+عام مرادف ألحق_قاموسا = pdfioArrayAppendDict;
+عام مرادف pdfioArrayAppendName = pdfioArrayAppendName;
+عام مرادف ألحق_اسما = pdfioArrayAppendName;
+عام مرادف pdfioArrayAppendNumber = pdfioArrayAppendNumber;
+عام مرادف ألحق_عددا = pdfioArrayAppendNumber;
+عام مرادف pdfioArrayAppendObj = pdfioArrayAppendObj;
+عام مرادف ألحق_كائنا = pdfioArrayAppendObj;
+عام مرادف pdfioArrayAppendString = pdfioArrayAppendString;
+عام مرادف ألحق_نصا = pdfioArrayAppendString;

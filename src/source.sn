@@ -1,0 +1,30 @@
+// The files of PDFio, and the part of zlib it uses, compiled with the program.
+عام استورد "pdfio/pdfio-aes.c";
+عام استورد "pdfio/pdfio-array.c";
+عام استورد "pdfio/pdfio-common.c";
+عام استورد "pdfio/pdfio-content.c";
+@@تكوين(ليس(ويندوز))
+عام استورد "pdfio/pdfio-crypto.c";
+@@تكوين(ويندوز)
+عام استورد "pdfio/pdfio-crypto.c" اربط "bcrypt";
+عام استورد "pdfio/pdfio-dict.c";
+عام استورد "pdfio/pdfio-file.c";
+عام استورد "pdfio/pdfio-md5.c";
+عام استورد "pdfio/pdfio-object.c";
+عام استورد "pdfio/pdfio-page.c";
+عام استورد "pdfio/pdfio-rc4.c";
+عام استورد "pdfio/pdfio-sha256.c";
+عام استورد "pdfio/pdfio-stream.c";
+عام استورد "pdfio/pdfio-string.c";
+عام استورد "pdfio/pdfio-token.c";
+عام استورد "pdfio/pdfio-value.c";
+عام استورد "pdfio/ttf.c";
+
+عام استورد "zlib/adler32.c";
+عام استورد "zlib/crc32.c";
+عام استورد "zlib/deflate.c";
+عام استورد "zlib/inffast.c";
+عام استورد "zlib/inflate.c";
+عام استورد "zlib/inftrees.c";
+عام استورد "zlib/trees.c";
+عام استورد "zlib/zutil.c";
